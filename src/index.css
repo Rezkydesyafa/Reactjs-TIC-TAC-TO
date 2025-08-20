@@ -1,0 +1,205 @@
+/* --- Variabel  --- */
+:root {
+  --bg: #f7f9fc; /* warna latar halaman */
+  --card: #ffffff; /* warna kartu/panel */
+  --text: #0f172a; /* warna teks utama */
+  --muted: #64748b; /* warna teks sekunder */
+  --primary: #2563eb; /* warna aksen */
+  --border: #a3abb5; /* warna garis/border */
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  --cell-size: 90px; /* ukuran tiap kotak papan */
+  --gap: 10px; /* jarak antar kotak papan */
+  --radius: 12px; /* radius sudut elemen */
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+
+/* --- Reset ringan --- */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.game {
+  width: min(900px, 94vw);
+  display: grid;
+  grid-template-columns: auto minmax(220px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Judul halaman */
+.header {
+  grid-column: 1 / -1; /* judul melebar penuh */
+  margin: 0 0 4px 0;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+
+/* Panel papan permainan */
+.game-board {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+/* Panel informasi (riwayat langkah) */
+.game-info {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: #eef2ff; /* biru muda */
+  border: 1px solid #dbe3ff;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.status::before {
+  /* titik kecil dekoratif */
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* Papan 3x3 (grid) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell-size));
+  gap: var(--gap);
+  padding: 6px;
+  border-radius: calc(var(--radius) - 2px);
+  background: #f8fafc;
+  border: 1px dashed #e2e8f0;
+}
+
+.square {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--cell-size) * 0.56);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text);
+
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: inset 0 -8px 16px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.square:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+  background: #fdfdff;
+}
+
+.square:active {
+  transform: translateY(0);
+}
+
+/* Fokus keyboard */
+.square:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+/* Kotak kosong */
+.square:empty {
+  color: var(--muted);
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+}
+
+.game-info ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  max-height: min(60vh, 480px);
+  overflow: auto;
+}
+
+.game-info li {
+  margin: 0;
+}
+
+.game-info button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0b1220;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease,
+    transform 0.08s ease;
+}
+
+.game-info button:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  transform: translateY(-1px);
+}
+
+.game-info button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --cell-size: 84px;
+  }
+  .game {
+    grid-template-columns: 1fr; /* tumpuk ke bawah */
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --cell-size: 72px;
+    --gap: 8px;
+  }
+  .game {
+    width: 96vw;
+  }
+}
