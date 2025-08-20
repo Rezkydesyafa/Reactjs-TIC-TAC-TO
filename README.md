@@ -1,4 +1,4 @@
-```markdown
+
 # Tic Tac Toe Game (React.js)
 
 Proyek ini adalah implementasi **game Tic Tac Toe (X/O)** menggunakan **React.js**.  
@@ -7,7 +7,7 @@ Game memiliki fitur **penentuan pemenang otomatis**, **giliran pemain X/O**, ser
 ---
 
 ## 📂 Struktur Proyek
-```
+
 
 tic-tac-toe/
 │── src/
@@ -23,7 +23,6 @@ tic-tac-toe/
 │── package.json # Konfigurasi dependencies
 │── README.md # Dokumentasi proyek
 
-````
 
 ---
 
@@ -34,7 +33,8 @@ tic-tac-toe/
    ```bash
    git clone https://github.com/Rezkydesyafa/Reactjs-TIC-TAC-TO.git
    cd tic-tac-toe
-````
+   ```
+
 
 2. **Install dependencies**
 
