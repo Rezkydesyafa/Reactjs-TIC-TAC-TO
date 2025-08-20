@@ -6,26 +6,6 @@ Game memiliki fitur **penentuan pemenang otomatis**, **giliran pemain X/O**, ser
 
 ---
 
-## 📂 Struktur Proyek
-
-
-tic-tac-toe/
-│── src/
-│ ├── Game.js # Komponen utama (Game)
-│ ├── Board.js # Komponen papan permainan
-│ ├── Square.js # Komponen kotak (X/O)
-│ ├── index.js # Root rendering React
-│ └── styles.css # Styling game (light mode modern)
-│
-│── public/
-│ └── index.html # Template HTML
-│
-│── package.json # Konfigurasi dependencies
-│── README.md # Dokumentasi proyek
-
-
----
-
 
 ## ⚙️ Instalasi & Menjalankan Proyek
 
